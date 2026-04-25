@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AJAX using JavaScript</title>
+</head>
+<body>
+<h2>AJAX Example (GitHub Users)</h2>
+<input type="text" id="search" placeholder="Enter username">
+<button onclick="loadData()">Search</button>
+<ul id="result"></ul>
+<script>
+function loadData() {
+    let query = document.getElementById("search").value;
+    if(query == "") {
+        alert("Enter something");
+        return;
+    }
+    // Create AJAX object
+    let xhr = new XMLHttpRequest();
+    // Open request
+    xhr.open("GET", "https://api.github.com/search/users?q=" + query, true);
+    // Send request
+    xhr.send();
+    // When response is received
+    xhr.onload = function() {
+        if(xhr.status == 200) {
+            let data = JSON.parse(xhr.responseText);
+            let output = "";
+            data.items.forEach(function(user) {
+                output += "<li>" + user.login + "</li>";
+            });
+            document.getElementById("result").innerHTML = output;
+        }
+    };
+}
+</script>
+</body>
+</html>

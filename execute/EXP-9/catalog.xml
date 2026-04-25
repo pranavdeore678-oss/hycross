@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet type="text/xsl" href="catalog.xsl"?>
+<catalog>
+    <product>
+        <id>1</id>
+        <name>Smartphone</name>
+        <category>Electronics</category>
+        <price>15000</price>
+    </product>
+    <product>
+        <id>2</id>
+        <name>Laptop</name>
+        <category>Electronics</category>
+        <price>55000</price>
+    </product>
+    <product>
+        <id>3</id>
+        <name>Book - Java</name>
+        <category>Books</category>
+        <price>500</price>
+    </product>
+</catalog>

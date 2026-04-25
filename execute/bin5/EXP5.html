@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DYNAMIC WEBSITE USING DOM</title>
+</head>
+<body>
+  <h1>Dynamic website using dom</h1>
+  <div id="content">
+    welcome to my website
+  </div>
+  <button onclick="contentchange()">Click Me</button>
+  <script>
+    function contentchange(){
+      document.getElementById("content").innerHTML="Succesfully updated";
+      document.getElementById("content").style.color="green";
+    }
+  </script>
+</body>
+</html>

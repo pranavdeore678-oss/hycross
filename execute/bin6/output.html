@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<!-- saved from url=(0030)file:///D:/421/Untitled-1.html -->
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+  <title>AJAX-like Search Suggestion</title>
+  <style>
+    body {
+      f
+ont-family: Arial;
+      padding: 20px;
+    }
+    #search {
+      width: 300px;
+      padding: 8px;
+    }
+    #suggestions {
+      list-style: none;
+      padding: 0;
+      width: 300px;
+      border: 1px solid #ccc;
+      margin-top: 0;
+    }
+    #suggestions li {
+      padding: 8px;
+      cursor: pointer;
+    }
+    #suggestions li:hover {
+      background-color: #f0f0f0;
+    }
+  </style>
+</head>
+<body>
+
+<h2>Search Fruits</h2>
+<input type="text" id="search" placeholder="Type here...">
+<ul id="suggestions"><li>Apple</li><li>Pineapple</li></ul>
+
+<script>
+  // Simulated server data
+  const fruits = [
+    "Apple","Banana","Mango","Orange","Grapes",
+    "Watermelon","Pineapple","Papaya","Strawberry","Cherry"
+  ];
+
+  const searchBox = document.getElementById("search");
+  const suggestions = document.getElementById("suggestions");
+
+  searchBox.addEventListener("keyup", () => {
+    const query = searchBox.value.trim().toLowerCase();
+    suggestions.innerHTML = "";
+
+    if (query === "") return;
+
+    // Simulate AJAX delay
+    setTimeout(() => {
+      const results = fruits.filter(fruit => fruit.toLowerCase().includes(query));
+      results.forEach(fruit => {
+        const li = document.createElement("li");
+        li.textContent = fruit;
+        suggestions.appendChild(li);
+      });
+    }, 200); // 200ms delay
+  });
+</script>
+
+
+</body></html>

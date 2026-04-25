@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form validation</title>
+</head>
+<body>
+    <form onsubmit="return validateform()">
+        Name: <input type="text" id="name"><br><br>
+        Email: <input type="text" id="email"><br><br>
+        <input type="submit" value="submit">
+    </form>
+    <script>
+        function validateform(){
+            let name=document.getElementById("name").value;
+            let email=document.getElementById("email").value;
+            if(name==""){
+                alert("Name cannot be empty");
+            }
+            if(email==""){
+                alert("email cannot be empty");
+            }
+            alert("Submitted sucessfully");
+            return true;
+        }
+    </script>
+</body>
+</html>
